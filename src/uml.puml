@@ -1,0 +1,38 @@
+@startuml
+abstract class Pessoa {
+  - id : int
+  - nome : String
+  - email : String
+  + exibirInfo() : String
+}
+
+class Cliente {
+  - cpf : String
+  + exibirInfo() : String
+}
+
+class Funcionario {
+  - cargo : String
+  - salario : double
+  + exibirInfo() : String
+}
+
+class PessoaDAO {
+  + cadastrarCliente(Cliente) : boolean
+  + cadastrarFuncionario(Funcionario) : boolean
+  + consultarClientePorCpf(String) : Cliente
+  + consultarFuncionarioPorId(int) : Funcionario
+  + listarTodos() : List~Pessoa~
+}
+
+class Database {
+  - instance : Database
+  + getInstance() : Database
+  + getConnection() : Connection
+}
+
+Pessoa <|-- Cliente
+Pessoa <|-- Funcionario
+PessoaDAO --> Database
+PessoaDAO --> Pessoa
+@enduml
